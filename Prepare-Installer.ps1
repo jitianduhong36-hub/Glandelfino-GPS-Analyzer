@@ -18,6 +18,12 @@ Copy-Item -LiteralPath (Join-Path $root 'vehicle-viewer\Start.ps1') -Destination
 Copy-Item -LiteralPath (Join-Path $root 'vehicle-viewer\Start.cmd') -Destination $telemetryTarget -Force
 Copy-Item -LiteralPath (Join-Path $root 'vehicle-viewer\Stop.ps1') -Destination $telemetryTarget -Force
 Copy-Item -LiteralPath (Join-Path $root 'vehicle-viewer\Stop.cmd') -Destination $telemetryTarget -Force
+# Windows PowerShell 5.1 requires a BOM to interpret Japanese UTF-8 scripts.
+foreach ($name in @('Start.ps1','Stop.ps1')) {
+    $path = Join-Path $telemetryTarget $name
+    $content = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
+    [IO.File]::WriteAllText($path, $content, [Text.UTF8Encoding]::new($true))
+}
 New-Item -ItemType Directory -Path (Join-Path $telemetryTarget 'runtime') -Force | Out-Null
 Copy-Item -LiteralPath $nodePath -Destination (Join-Path $telemetryTarget 'runtime\node.exe') -Force
 $nodeVersion = (& $nodePath --version).Trim()

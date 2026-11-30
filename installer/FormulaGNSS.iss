@@ -1,5 +1,5 @@
 #define MyAppName "Formula GNSS Tools"
-#define MyAppVersion "1.0.5"
+#define MyAppVersion "1.0.6"
 #define MyAppPublisher "Formula SAE GNSS Team"
 #define MyAppExeName "FormulaPpk.exe"
 
