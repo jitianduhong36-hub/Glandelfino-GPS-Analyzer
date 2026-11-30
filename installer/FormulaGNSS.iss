@@ -1,5 +1,5 @@
 #define MyAppName "Formula GNSS Tools"
-#define MyAppVersion "1.0.4"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "Formula SAE GNSS Team"
 #define MyAppExeName "FormulaPpk.exe"
 
@@ -11,7 +11,7 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\Formula GNSS Tools
 UsePreviousAppDir=no
 DefaultGroupName={#MyAppName}
-OutputDir=..\..
+OutputDir=..\release
 OutputBaseFilename=FormulaGNSSSetup-{#MyAppVersion}
 Compression=lzma2
 SolidCompression=yes
@@ -40,6 +40,6 @@ Name: "{group}\README"; Filename: "{app}\README.md"
 Name: "{autodesktop}\Formula PPK"; Filename: "{app}\PPK\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\PPK\{#MyAppExeName}"; Description: "Formula PPKを起動する"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\PPK\{#MyAppExeName}"; Description: "Formula PPKを起動する"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 
