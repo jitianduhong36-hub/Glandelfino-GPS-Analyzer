@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+dist/
+!vehicle-viewer/dist/
+!vehicle-viewer/dist/**
+package/
+release/
+.build-home/
+*.sbf
+*.pos
+*.gz
+*.exe
+*.log
+server.pid.json
+settings.json
