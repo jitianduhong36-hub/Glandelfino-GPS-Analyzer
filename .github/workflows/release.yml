@@ -40,14 +40,32 @@ jobs:
           if (-not (Test-Path $compiler)) { $compiler = "${env:ProgramFiles}\Inno Setup 6\ISCC.exe" }
           & $compiler installer/FormulaGNSS.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed" }
-          $hash = (Get-FileHash release/FormulaGNSSSetup-1.0.6.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  FormulaGNSSSetup-1.0.6.exe" | Set-Content release/SHA256SUMS.txt -Encoding ascii
+          $hash = (Get-FileHash release/FormulaGNSSSetup-1.0.7.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  FormulaGNSSSetup-1.0.7.exe" | Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - name: Verify installer upgrade and shortcuts
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path release/FormulaGNSSSetup-1.0.7.exe).Path
+          $target = Join-Path $env:RUNNER_TEMP "Formula GNSS Install Test"
+          $args = @('/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="' + $target + '"'))
+          1..2 | ForEach-Object {
+            $p = Start-Process -FilePath $setup -ArgumentList $args -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Install or upgrade failed: $($p.ExitCode)" }
+          }
+          $link = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Formula GNSS Tools\Telemetry Studio.lnk'
+          if (-not (Test-Path -LiteralPath $link)) { throw "Telemetry shortcut missing" }
+          $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+          if ($shortcut.TargetPath -ne (Join-Path $target 'Telemetry Studio\Start.cmd')) { throw "Telemetry shortcut target is wrong" }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target 'Telemetry Studio\Start.ps1') -NoBrowser
+          if ($LASTEXITCODE -ne 0) { throw "Installed viewer startup failed" }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target 'Telemetry Studio\Stop.ps1')
+          if ($LASTEXITCODE -ne 0) { throw "Installed viewer stop failed" }
       - name: Publish preview release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.6 2>$null
-          if ($LASTEXITCODE -eq 0) { throw "Release v1.0.6 already exists; refusing to overwrite it." }
-          gh release create v1.0.6 release/FormulaGNSSSetup-1.0.6.exe release/SHA256SUMS.txt --target $env:GITHUB_SHA --title "Formula GNSS Tools 1.0.6" --notes "Windows x64向けテスト版。RxToolsとRTKLIBは別途必要です。別PCでのインストールと実データ解析は未検証です。" --prerelease
+          gh release view v1.0.7 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Release v1.0.7 already exists; refusing to overwrite it." }
+          gh release create v1.0.7 release/FormulaGNSSSetup-1.0.7.exe release/SHA256SUMS.txt --target $env:GITHUB_SHA --title "Formula GNSS Tools 1.0.7" --notes "Windows x64向けテスト版。RxToolsとRTKLIBは別途必要です。別PCでのインストールと実データ解析は未検証です。" --prerelease
           if ($LASTEXITCODE -ne 0) { throw "Release creation failed" }

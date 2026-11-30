@@ -6,9 +6,9 @@
 
 [リリース一覧からWindows用セットアップEXEをダウンロード](https://github.com/jitianduhong36-hub/Glandelfino-GPS-Analyzer/releases)
 
-1. `FormulaGNSSSetup-1.0.6.exe` をダウンロードして起動します。
+1. `FormulaGNSSSetup-1.0.7.exe` をダウンロードして起動します。
 2. インストール画面で保存先を選択します。管理者向けのインストールではWindowsの許可画面が表示されます。
-3. スタートメニューから **Formula PPK** または **Telemetry Studio** を起動します。
+既存版を更新するときは、同じインストール方式（全ユーザー用または現在のユーザー用）を選び、前回のインストール先を使用してください。更新前にFormula PPKとTelemetry Studioを終了してください。方式を変更する場合は旧版が別に残る場合があります。\n\n3. スタートメニューから **Formula PPK** または **Telemetry Studio** を起動します。
 
 Windows x64向けです。セットアップには.NET実行環境とNode.jsが含まれます。セットアップには電子署名がないため、Windowsの警告が表示される場合があります。別のPCでのインストールと実測データを用いた検証はまだ行っていないため、リリースはテスト版です。
 
